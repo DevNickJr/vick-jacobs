@@ -11,12 +11,14 @@ import { Badge } from "@/app/components/ui/badge";
 import { formatNaira } from "@/app/lib/utils";
 
 export default function HomePage() {
+  const randomInt = Math.floor(Math.random() * 12) + 1;
   const previewProducts = RTW_PRODUCTS.slice(0, 3);
+  const heroImage = `/vicks-clothier/web/Nick${randomInt == 8 ? 3 : randomInt}.jpg`;
 
   return (
     <div className="bg-background text-foreground">
       {/* 1. Full-Screen Editorial Hero */}
-      <GsapHero heroImage="/vicks-clothier/web/Nick-12.jpg" />
+      <GsapHero heroImage={heroImage} />
 
       {/* 2. Brand Story: Craftsmanship in Yenagoa */}
       <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">

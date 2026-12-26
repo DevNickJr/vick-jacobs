@@ -33,9 +33,52 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "VICK JACOBS | Bespoke Menswear Atelier — Yenagoa, Bayelsa",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://vickjacobs.com"
+  ),
+  title: {
+    default: "VICK JACOBS | Bespoke Menswear Atelier — Yenagoa, Bayelsa",
+    template: "%s | VICK JACOBS Bespoke Atelier",
+  },
   description:
-    "Custom-tailored Nigerian Senator wear, bespoke suits, and luxury ready-to-wear menswear handcrafted in Yenagoa, Bayelsa State.",
+    "Custom-tailored Nigerian Senator wear, executive full-canvas suits, and luxury ready-to-wear menswear handcrafted in Yenagoa, Bayelsa State.",
+  keywords: [
+    "Vick Jacobs",
+    "Bespoke Menswear Yenagoa",
+    "Bayelsa Fashion Designer",
+    "Nigerian Senator Wear",
+    "Custom Suits Nigeria",
+    "Luxury Menswear Atelier",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_NG",
+    siteName: "VICK JACOBS Bespoke Atelier",
+    title: "VICK JACOBS | Bespoke Menswear Atelier — Yenagoa, Bayelsa",
+    description:
+      "Hand-cut Nigerian Senator ensembles, full-canvas suiting, and refined casual luxury tailored in Yenagoa, Bayelsa State.",
+    images: [
+      {
+        url: "/vicks-clothier/web/Nick12.jpg",
+        width: 1200,
+        height: 1800,
+        alt: "Vick Jacobs Bespoke Menswear Editorial Cover",
+      },
+      {
+        url: "/vicks-clothier/web/Nick5.jpg",
+        width: 1200,
+        height: 1800,
+        alt: "Vick Jacobs Charcoal Pinstripe Two-Piece",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "VICK JACOBS | Bespoke Menswear Atelier — Yenagoa, Bayelsa",
+    description:
+      "Custom-tailored Nigerian Senator wear, bespoke suits, and luxury ready-to-wear menswear handcrafted in Yenagoa.",
+    images: ["/vicks-clothier/web/Nick12.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

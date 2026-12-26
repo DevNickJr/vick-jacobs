@@ -52,7 +52,7 @@ export const LOOKBOOK_ITEMS: LookbookItem[] = [
     origin: "Handcrafted in Yenagoa",
     craftNotes:
       "Cropped boxy silhouette with brushed metallic front zipper, structured shirt collar, and full satin lining.",
-    image: "/vicks-clothier/web/Nick-12.jpg",
+    image: "/vicks-clothier/web/Nick12.jpg",
     aspect: "tall",
     featured: true,
   },
@@ -188,7 +188,7 @@ export const LOOKBOOK_ITEMS: LookbookItem[] = [
     origin: "Handcrafted in Yenagoa",
     craftNotes:
       "Tailored sleeveless resort piece cut for coastal evenings in Bayelsa.",
-    image: "/vicks-clothier/web/Nick-11.jpg",
+    image: "/vicks-clothier/web/Nick11.jpg",
     aspect: "portrait",
   },
 ];

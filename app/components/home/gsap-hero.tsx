@@ -13,45 +13,73 @@ interface GsapHeroProps {
 
 export function GsapHero({ heroImage }: GsapHeroProps) {
   const containerRef = useRef<HTMLElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
+  const imageWrapRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const goldLineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
+      const tl = gsap.timeline({
+        defaults: { ease: "power3.out" },
+      });
+
+      if (imageWrapRef.current && imgRef.current) {
+        tl.fromTo(
+          imageWrapRef.current,
+          { clipPath: "inset(12% 0% 12% 0%)", opacity: 0.4 },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            opacity: 1,
+            duration: 1.15,
+            ease: "power4.out",
+            clearProps: "clipPath,opacity",
+          },
+          0
+        ).fromTo(
+          imgRef.current,
+          { scale: 1.14 },
+          {
+            scale: 1,
+            duration: 1.4,
+            ease: "power3.out",
+          },
+          0
+        );
+      }
+
+      if (goldLineRef.current) {
+        tl.fromTo(
+          goldLineRef.current,
+          { scaleX: 0, transformOrigin: "left center" },
+          { scaleX: 1, duration: 0.9, ease: "power3.inOut" },
+          0.15
+        );
+      }
+
+      tl.fromTo(
         ".hero-stagger",
-        { y: 26, opacity: 0 },
+        { y: 36, opacity: 0 },
         {
           y: 0,
           opacity: 1,
           duration: 0.85,
-          stagger: 0.1,
-          ease: "power3.out",
+          stagger: 0.11,
           clearProps: "transform,opacity",
-        }
+        },
+        0.1
       );
 
-      if (imageRef.current && containerRef.current) {
-        gsap.fromTo(
-          imageRef.current,
-          { scale: 1.08, opacity: 0.85 },
-          {
-            scale: 1.02,
-            opacity: 1,
-            duration: 1.1,
-            ease: "power2.out",
-          }
-        );
-
-        gsap.to(imageRef.current, {
-          yPercent: 8,
+      if (imgRef.current && containerRef.current) {
+        gsap.to(imgRef.current, {
+          yPercent: 10,
           ease: "none",
           scrollTrigger: {
             trigger: containerRef.current,
             start: "top top",
             end: "bottom top",
-            scrub: true,
+            scrub: 0.8,
           },
         });
       }
@@ -74,6 +102,11 @@ export function GsapHero({ heroImage }: GsapHeroProps) {
           </div>
 
           <div className="my-10 space-y-6">
+            <div
+              ref={goldLineRef}
+              className="h-[1px] w-20 bg-gold"
+              aria-hidden="true"
+            />
             <h1 className="hero-stagger font-serif text-5xl font-medium leading-[1.03] tracking-tight sm:text-6xl lg:text-7xl">
               Tailored for{" "}
               <span className="italic text-gold">Quiet Authority.</span>
@@ -126,15 +159,16 @@ export function GsapHero({ heroImage }: GsapHeroProps) {
 
         {/* Right Full-Height Signature Outfit Showcase */}
         <div className="relative min-h-[540px] overflow-hidden border-t border-white/10 lg:col-span-6 lg:min-h-[calc(100vh-5rem)] lg:border-l lg:border-t-0">
-          <div ref={imageRef} className="absolute inset-0">
+          <div ref={imageWrapRef} className="absolute inset-0">
             <img
+              ref={imgRef}
               src={heroImage}
               alt="Vick Jacobs Signature Bespoke Menswear"
-              className="h-full w-full object-cover object-top"
+              className="h-full w-full object-cover object-top will-change-transform"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/15 to-transparent lg:bg-gradient-to-r lg:from-charcoal/55 lg:via-transparent lg:to-transparent" />
           </div>
-          <div className="absolute bottom-6 left-6 right-6 z-10 flex items-end justify-between border border-white/15 bg-charcoal/80 px-5 py-4 backdrop-blur-md">
+          <div className="hero-stagger absolute bottom-6 left-6 right-6 z-10 flex items-end justify-between border border-white/15 bg-charcoal/80 px-5 py-4 backdrop-blur-md">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
                 Signature Piece
