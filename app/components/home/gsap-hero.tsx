@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,8 +12,13 @@ interface GsapHeroProps {
 }
 
 export function GsapHero({ heroImage: herr }: GsapHeroProps) {
-  const randomInt = Math.floor(Math.random() * 12) + 1;
-  const heroImage = `/vicks-clothier/web/Nick${randomInt == 8 ? 3 : randomInt}.jpg`;
+  const [randomNum, setRandomNum] = useState<number | null>(null);
+
+  useEffect(() => {
+    setRandomNum(Math.floor(Math.random() * 12) + 1);
+  }, []);
+
+  const heroImage = `/vicks-clothier/web/Nick${randomNum == 8 ? 3 : randomNum}.jpg`;
 
   const containerRef = useRef<HTMLElement>(null);
   const imageWrapRef = useRef<HTMLDivElement>(null);
