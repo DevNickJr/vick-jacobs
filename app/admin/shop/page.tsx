@@ -123,7 +123,7 @@ export default function AdminShopPage() {
                 type="number"
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                placeholder="185000"
+                placeholder="40000"
               />
             </div>
           </div>

@@ -10,7 +10,23 @@ export async function GET(request: NextRequest) {
     const db = await connectToDatabase();
     if (db) {
       const count = await LookbookModel.countDocuments();
-      if (count === 0) {
+      const hasStaleSeed = await LookbookModel.exists({
+        $or: [
+          { title: "Camo-Jacquard Zip Senator" },
+          { title: "Vick Jacobs Bouclé Tweed Jacket", category: "Casual Luxury" },
+          { origin: { $regex: /Yenagoa/i } },
+        ],
+      });
+
+      if (count === 0 || hasStaleSeed) {
+        await LookbookModel.deleteMany({
+          title: {
+            $in: [
+              "Camo-Jacquard Zip Senator",
+              ...LOOKBOOK_ITEMS.map((item) => item.title),
+            ],
+          },
+        });
         await LookbookModel.insertMany(
           LOOKBOOK_ITEMS.map(({ id: _id, ...rest }) => rest)
         );

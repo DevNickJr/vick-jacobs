@@ -13,7 +13,7 @@ export function formatNaira(amount: number): string {
   }).format(amount);
 }
 
-export const WHATSAPP_NUMBER = "2348035550192";
+export const WHATSAPP_NUMBER = "2349034605784";
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

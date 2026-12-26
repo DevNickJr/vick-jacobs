@@ -10,7 +10,24 @@ export async function GET(request: NextRequest) {
     const db = await connectToDatabase();
     if (db) {
       const count = await ProductModel.countDocuments();
-      if (count === 0) {
+      const hasStaleSeed = await ProductModel.exists({
+        $or: [
+          { slug: "camo-jacquard-zip-senator" },
+          { slug: "rose-taupe-studded-shirt" },
+          { slug: "charcoal-pinstripe-clasp-set", priceNgn: { $gt: 60000 } },
+        ],
+      });
+
+      if (count === 0 || hasStaleSeed) {
+        await ProductModel.deleteMany({
+          slug: {
+            $in: [
+              "camo-jacquard-zip-senator",
+              "rose-taupe-studded-shirt",
+              ...RTW_PRODUCTS.map((p) => p.slug),
+            ],
+          },
+        });
         await ProductModel.insertMany(
           RTW_PRODUCTS.map(({ id: _id, ...rest }) => rest)
         );
