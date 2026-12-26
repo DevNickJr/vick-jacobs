@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" fill="none">
+  <defs>
+    <linearGradient id="bgHero" x1="0" y1="0" x2="1200" y2="1500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1C19"/>
+      <stop offset="55%" stop-color="#161513"/>
+      <stop offset="100%" stop-color="#0E0D0C"/>
+    </linearGradient>
+    <radialGradient id="studioLight" cx="50%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#B08D57" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#6E4F3A" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#161513" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tunicGrad" x1="600" y1="260" x2="600" y2="1120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2A2724"/>
+      <stop offset="100%" stop-color="#141311"/>
+    </linearGradient>
+    <linearGradient id="goldThread" x1="600" y1="310" x2="600" y2="690" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D4B47A"/>
+      <stop offset="50%" stop-color="#B08D57"/>
+      <stop offset="100%" stop-color="#7D6137"/>
+    </linearGradient>
+    <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 4H8M4 0V8" stroke="#FAF8F5" stroke-opacity="0.03" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#bgHero)"/>
+  <rect width="1200" height="1500" fill="url(#studioLight)"/>
+  <rect width="1200" height="1500" fill="url(#weave)"/>
+
+  <!-- Architectural frame lines -->
+  <rect x="72" y="72" width="1056" height="1356" stroke="#B08D57" stroke-opacity="0.22" stroke-width="1"/>
+  <line x1="600" y1="72" x2="600" y2="180" stroke="#B08D57" stroke-opacity="0.35" stroke-width="1"/>
+
+  <!-- Bespoke Senator Tunic Silhouette -->
+  <path d="M445 270 L535 235 Q600 258 665 235 L755 270 L910 355 L865 890 L795 890 L775 510 L775 1130 L425 1130 L425 510 L405 890 L335 890 L290 355 Z" fill="url(#tunicGrad)" stroke="#3D3832" stroke-width="1.5"/>
+
+  <!-- Mandarin Collar -->
+  <path d="M535 235 Q600 265 665 235 L655 288 Q600 310 545 288 Z" fill="#23201D" stroke="#B08D57" stroke-opacity="0.7" stroke-width="1.5"/>
+
+  <!-- Gold Geometric Chest Placket Embroidery -->
+  <rect x="576" y="302" width="48" height="390" fill="#1B1917" stroke="url(#goldThread)" stroke-width="1.5"/>
+  <path d="M600 324 L616 350 L600 376 L584 350 Z" stroke="url(#goldThread)" stroke-width="1.5"/>
+  <path d="M600 398 L616 424 L600 450 L584 424 Z" stroke="url(#goldThread)" stroke-width="1.5"/>
+  <path d="M600 472 L616 498 L600 524 L584 498 Z" stroke="url(#goldThread)" stroke-width="1.5"/>
+  <path d="M600 546 L616 572 L600 598 L584 572 Z" stroke="url(#goldThread)" stroke-width="1.5"/>
+  <circle cx="600" cy="350" r="3.5" fill="#D4B47A"/>
+  <circle cx="600" cy="424" r="3.5" fill="#D4B47A"/>
+  <circle cx="600" cy="498" r="3.5" fill="#D4B47A"/>
+  <circle cx="600" cy="572" r="3.5" fill="#D4B47A"/>
+
+  <!-- Chest Welt Pocket with Gold Piping -->
+  <path d="M668 420 L748 420 L744 432 L668 432 Z" fill="#201E1B" stroke="url(#goldThread)" stroke-width="1.2"/>
+
+  <!-- Tailored Seam Lines -->
+  <path d="M445 270 L425 510" stroke="#47413A" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M755 270 L775 510" stroke="#47413A" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="425" y1="1095" x2="775" y2="1095" stroke="#B08D57" stroke-opacity="0.35" stroke-width="1"/>
+
+  <!-- Tailored Trousers -->
+  <path d="M440 1130 L585 1130 L570 1428 L430 1428 Z" fill="#141311" stroke="#2F2B26" stroke-width="1"/>
+  <path d="M615 1130 L760 1130 L770 1428 L630 1428 Z" fill="#141311" stroke="#2F2B26" stroke-width="1"/>
+  <line x1="508" y1="1145" x2="500" y2="1428" stroke="#3B3630" stroke-width="1"/>
+  <line x1="692" y1="1145" x2="700" y2="1428" stroke="#3B3630" stroke-width="1"/>
+
+  <!-- Editorial Plate Caption -->
+  <text x="110" y="1385" fill="#B08D57" font-family="monospace" font-size="18" letter-spacing="4">PLATE 01 — YENAGOA ATELIER</text>
+  <text x="110" y="1412" fill="#FAF8F5" fill-opacity="0.55" font-family="sans-serif" font-size="14" letter-spacing="2">SOVEREIGN CHARCOAL SENATOR</text>
+</svg>

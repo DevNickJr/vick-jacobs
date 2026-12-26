@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" fill="none">
+  <rect width="900" height="1100" fill="#F6F3EE"/>
+  <rect x="36" y="36" width="828" height="1028" stroke="#E5DDD1" stroke-width="1"/>
+  <!-- Contemporary Espresso Senator Jacket-Tunic -->
+  <path d="M315 210 L395 180 Q450 205 505 180 L585 210 L710 290 L675 785 L615 785 L595 435 L595 965 L305 965 L305 435 L285 785 L225 785 L190 290 Z" fill="#3B2B22" stroke="#281D17" stroke-width="1.5"/>
+  <!-- Minimalist Gold Asymmetric Collar & Pocket -->
+  <path d="M395 180 Q450 212 505 180 L495 225 Q450 245 405 225 Z" fill="#2D2019" stroke="#B08D57" stroke-width="1.5"/>
+  <line x1="450" y1="238" x2="450" y2="540" stroke="#B08D57" stroke-width="1.8"/>
+  <rect x="505" y="340" width="66" height="10" fill="#B08D57"/>
+  <text x="68" y="1022" fill="#6E4F3A" font-family="monospace" font-size="13" letter-spacing="3">RTW · ESPRESSO SENATOR</text>
+</svg>

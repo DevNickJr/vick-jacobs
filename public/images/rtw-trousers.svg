@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" fill="none">
+  <rect width="900" height="1100" fill="#F6F3EE"/>
+  <rect x="36" y="36" width="828" height="1028" stroke="#E5DDD1" stroke-width="1"/>
+  <!-- High-Waisted Gurkha Trousers -->
+  <path d="M290 190 L610 190 L645 965 L475 965 L450 470 L425 965 L255 965 Z" fill="#4E463F" stroke="#36302B" stroke-width="1.5"/>
+  <!-- Extended Gurkha Waistband & Brass Buckles -->
+  <rect x="290" y="190" width="320" height="58" fill="#433C36" stroke="#36302B" stroke-width="1.2"/>
+  <rect x="380" y="206" width="22" height="22" rx="3" fill="none" stroke="#B08D57" stroke-width="2.5"/>
+  <rect x="498" y="206" width="22" height="22" rx="3" fill="none" stroke="#B08D57" stroke-width="2.5"/>
+  <!-- Sharp Pressed Creases & Pleats -->
+  <line x1="362" y1="248" x2="340" y2="965" stroke="#6B6057" stroke-width="1.5"/>
+  <line x1="392" y1="248" x2="386" y2="520" stroke="#36302B" stroke-width="1.2"/>
+  <line x1="538" y1="248" x2="560" y2="965" stroke="#6B6057" stroke-width="1.5"/>
+  <line x1="508" y1="248" x2="514" y2="520" stroke="#36302B" stroke-width="1.2"/>
+  <text x="68" y="1022" fill="#6E4F3A" font-family="monospace" font-size="13" letter-spacing="3">RTW · WOOL-LINEN GURKHA CUT</text>
+</svg>

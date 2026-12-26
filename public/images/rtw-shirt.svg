@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" fill="none">
+  <rect width="900" height="1100" fill="#F6F3EE"/>
+  <rect x="36" y="36" width="828" height="1028" stroke="#E5DDD1" stroke-width="1"/>
+  <!-- Crisp Egyptian Cotton Dress Shirt -->
+  <path d="M320 220 L395 190 Q450 212 505 190 L580 220 L705 295 L670 765 L615 765 L595 430 L590 885 Q450 935 310 885 L305 430 L285 765 L230 765 L195 295 Z" fill="#FFFFFF" stroke="#DDD6CB" stroke-width="1.5"/>
+  <!-- Spread Collar -->
+  <path d="M395 190 L350 250 L435 270 L450 230 Z" fill="#FAF8F5" stroke="#D5CCC0" stroke-width="1.2"/>
+  <path d="M505 190 L550 250 L465 270 L450 230 Z" fill="#FAF8F5" stroke="#D5CCC0" stroke-width="1.2"/>
+  <!-- Concealed Placket & Mother-of-Pearl Buttons -->
+  <rect x="438" y="232" width="24" height="620" fill="#FBF9F6" stroke="#E5DDD1" stroke-width="1"/>
+  <circle cx="450" cy="295" r="4" fill="#E6DFD5" stroke="#B08D57" stroke-width="0.8"/>
+  <circle cx="450" cy="365" r="4" fill="#E6DFD5" stroke="#B08D57" stroke-width="0.8"/>
+  <circle cx="450" cy="435" r="4" fill="#E6DFD5" stroke="#B08D57" stroke-width="0.8"/>
+  <circle cx="450" cy="505" r="4" fill="#E6DFD5" stroke="#B08D57" stroke-width="0.8"/>
+  <text x="68" y="1022" fill="#6E4F3A" font-family="monospace" font-size="13" letter-spacing="3">RTW · 2-PLY EGYPTIAN COTTON</text>
+</svg>

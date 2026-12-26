@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" fill="none">
+  <defs>
+    <linearGradient id="suitBg" x1="0" y1="0" x2="1000" y2="1250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EDE6DC"/>
+      <stop offset="100%" stop-color="#DDD4C7"/>
+    </linearGradient>
+    <linearGradient id="jacket" x1="500" y1="220" x2="500" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D2A26"/>
+      <stop offset="100%" stop-color="#191715"/>
+    </linearGradient>
+    <pattern id="herringbone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 6L6 0L12 6M0 12L6 6L12 12" stroke="#FAF8F5" stroke-opacity="0.045" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="1250" fill="url(#suitBg)"/>
+  <rect x="44" y="44" width="912" height="1162" stroke="#6E4F3A" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Cream Silk Shirt & Tie V-Zone -->
+  <path d="M430 220 L500 480 L570 220 Z" fill="#FAF8F5"/>
+  <path d="M485 245 L515 245 L508 440 L492 440 Z" fill="#6E4F3A"/>
+
+  <!-- Double Breasted Jacket -->
+  <path d="M360 245 L435 215 L500 465 L565 215 L640 245 L775 325 L735 795 L675 795 L655 440 L645 940 L355 940 L345 440 L325 795 L265 795 L225 325 Z" fill="url(#jacket)"/>
+  <path d="M360 245 L435 215 L500 465 L565 215 L640 245 L775 325 L735 795 L675 795 L655 440 L645 940 L355 940 L345 440 L325 795 L265 795 L225 325 Z" fill="url(#herringbone)"/>
+
+  <!-- Wide Peak Lapels -->
+  <path d="M435 215 L370 340 L415 355 L500 540 L460 320 Z" fill="#23201D" stroke="#4A443D" stroke-width="1.2"/>
+  <path d="M565 215 L630 340 L585 355 L500 540 L540 320 Z" fill="#23201D" stroke="#4A443D" stroke-width="1.2"/>
+
+  <!-- Bronze Pocket Square -->
+  <path d="M565 405 L615 385 L622 412 L568 416 Z" fill="#B08D57"/>
+  <line x1="564" y1="416" x2="628" y2="416" stroke="#FAF8F5" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Horn Buttons (6x2) -->
+  <circle cx="445" cy="545" r="7" fill="#3D342B" stroke="#B08D57" stroke-width="1"/>
+  <circle cx="555" cy="545" r="7" fill="#3D342B" stroke="#B08D57" stroke-width="1"/>
+  <circle cx="445" cy="615" r="7" fill="#3D342B" stroke="#B08D57" stroke-width="1"/>
+  <circle cx="555" cy="615" r="7" fill="#3D342B" stroke="#B08D57" stroke-width="1"/>
+  <circle cx="445" cy="685" r="7" fill="#3D342B" stroke="#B08D57" stroke-width="1"/>
+  <circle cx="555" cy="685" r="7" fill="#3D342B" stroke="#B08D57" stroke-width="1"/>
+
+  <!-- Trousers -->
+  <path d="M368 940 L488 940 L476 1165 L358 1165 Z" fill="#1C1A17"/>
+  <path d="M512 940 L632 940 L642 1165 L524 1165 Z" fill="#1C1A17"/>
+  <line x1="428" y1="945" x2="418" y2="1165" stroke="#3D3832" stroke-width="1"/>
+  <line x1="572" y1="945" x2="582" y2="1165" stroke="#3D3832" stroke-width="1"/>
+
+  <text x="80" y="1140" fill="#6E4F3A" font-family="monospace" font-size="14" letter-spacing="3">SUPER 150s WOOL-SILK</text>
+  <text x="80" y="1164" fill="#161513" font-family="sans-serif" font-size="13" letter-spacing="2">DOUBLE-BREASTED BESPOKE</text>
+</svg>

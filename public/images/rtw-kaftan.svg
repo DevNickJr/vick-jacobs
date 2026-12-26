@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" fill="none">
+  <rect width="900" height="1100" fill="#F6F3EE"/>
+  <rect x="36" y="36" width="828" height="1028" stroke="#E5DDD1" stroke-width="1"/>
+  <!-- Sand-Ivory Senator Kaftan -->
+  <path d="M315 215 L395 185 Q450 208 505 185 L585 215 L710 290 L675 785 L615 785 L595 435 L595 965 L305 965 L305 435 L285 785 L225 785 L190 290 Z" fill="#EAE1D3" stroke="#C8BBA8" stroke-width="1.5"/>
+  <!-- Collar & Tonal Gold Placket -->
+  <path d="M395 185 Q450 212 505 185 L498 228 Q450 248 402 228 Z" fill="#DFD4C3" stroke="#B08D57" stroke-width="1.2"/>
+  <rect x="434" y="240" width="32" height="295" fill="#E3D9C9" stroke="#B08D57" stroke-width="1.2"/>
+  <path d="M450 265 L450 515" stroke="#B08D57" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <circle cx="450" cy="285" r="3.5" fill="#6E4F3A"/>
+  <circle cx="450" cy="340" r="3.5" fill="#6E4F3A"/>
+  <circle cx="450" cy="395" r="3.5" fill="#6E4F3A"/>
+  <text x="68" y="1022" fill="#6E4F3A" font-family="monospace" font-size="13" letter-spacing="3">RTW · SAND-IVORY COTTON-LINEN</text>
+</svg>
