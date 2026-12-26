@@ -13,6 +13,12 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
+    if (!getExpectedAdminPassword()) {
+      return Response.json(
+        { error: "Atelier admin password not configured." },
+        { status: 500 }
+      );
+    }
     const { password } = (await request.json()) as { password?: string };
     if (!password || password !== getExpectedAdminPassword()) {
       return Response.json(

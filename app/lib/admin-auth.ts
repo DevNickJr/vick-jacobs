@@ -4,7 +4,7 @@ export const ADMIN_COOKIE_NAME = "vj_admin_session";
 const SESSION_TOKEN_VALUE = "vj_authenticated_atelier_admin";
 
 export function getExpectedAdminPassword(): string {
-  return process.env.ADMIN_PASSWORD || "vickjacobs-yenagoa";
+  return process.env.ADMIN_PASSWORD || "";
 }
 
 export async function isAdminAuthenticated(): Promise<boolean> {
