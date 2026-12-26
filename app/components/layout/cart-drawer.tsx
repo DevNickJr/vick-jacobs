@@ -106,8 +106,8 @@ export function CartDrawer() {
                   {step === "bag"
                     ? "Your Atelier Bag"
                     : step === "checkout"
-                    ? "Book & Delivery Details"
-                    : "Transfer Instructions"}
+                      ? "Book & Delivery Details"
+                      : "Transfer Instructions"}
                 </p>
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                   Ready-to-Wear · Yenagoa Dispatch
@@ -245,7 +245,7 @@ export function CartDrawer() {
                     <Input
                       id="rtw-phone"
                       required
-                      placeholder="+234 803 000 0000"
+                      placeholder="+234 903 460 5784"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                     />

@@ -7,8 +7,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 
-gsap.registerPlugin(ScrollTrigger);
-
 interface GsapHeroProps {
   heroImage: string;
 }
@@ -18,18 +16,36 @@ export function GsapHero({ heroImage }: GsapHeroProps) {
   const imageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".hero-stagger", {
-        y: 34,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.12,
-        ease: "power3.out",
-      });
+    gsap.registerPlugin(ScrollTrigger);
 
-      if (imageRef.current) {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".hero-stagger",
+        { y: 26, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.85,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        }
+      );
+
+      if (imageRef.current && containerRef.current) {
+        gsap.fromTo(
+          imageRef.current,
+          { scale: 1.08, opacity: 0.85 },
+          {
+            scale: 1.02,
+            opacity: 1,
+            duration: 1.1,
+            ease: "power2.out",
+          }
+        );
+
         gsap.to(imageRef.current, {
-          yPercent: 10,
+          yPercent: 8,
           ease: "none",
           scrollTrigger: {
             trigger: containerRef.current,
@@ -51,13 +67,13 @@ export function GsapHero({ heroImage }: GsapHeroProps) {
     >
       <div className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-7xl grid-cols-1 lg:grid-cols-12">
         {/* Left Editorial Typography */}
-        <div className="relative z-10 flex flex-col justify-between px-6 py-16 lg:col-span-6 lg:px-10 lg:py-24">
+        <div className="relative z-10 flex flex-col justify-between px-6 py-14 lg:col-span-6 lg:px-10 lg:py-20">
           <div className="hero-stagger inline-flex w-fit items-center gap-2 border border-gold/40 bg-gold/10 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.26em] text-gold">
             <Sparkles className="h-3 w-3" />
             Yenagoa, Bayelsa State · Est. Atelier
           </div>
 
-          <div className="my-12 space-y-6">
+          <div className="my-10 space-y-6">
             <h1 className="hero-stagger font-serif text-5xl font-medium leading-[1.03] tracking-tight sm:text-6xl lg:text-7xl">
               Tailored for{" "}
               <span className="italic text-gold">Quiet Authority.</span>
@@ -109,16 +125,16 @@ export function GsapHero({ heroImage }: GsapHeroProps) {
         </div>
 
         {/* Right Full-Height Signature Outfit Showcase */}
-        <div className="relative min-h-[460px] overflow-hidden border-t border-white/10 lg:col-span-6 lg:border-l lg:border-t-0">
-          <div ref={imageRef} className="absolute inset-0 scale-105">
+        <div className="relative min-h-[540px] overflow-hidden border-t border-white/10 lg:col-span-6 lg:min-h-[calc(100vh-5rem)] lg:border-l lg:border-t-0">
+          <div ref={imageRef} className="absolute inset-0">
             <img
               src={heroImage}
               alt="Vick Jacobs Signature Bespoke Menswear"
               className="h-full w-full object-cover object-top"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/15 to-transparent lg:bg-gradient-to-r lg:from-charcoal/60 lg:via-transparent lg:to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/15 to-transparent lg:bg-gradient-to-r lg:from-charcoal/55 lg:via-transparent lg:to-transparent" />
           </div>
-          <div className="absolute bottom-6 left-6 right-6 z-10 flex items-end justify-between border border-white/15 bg-charcoal/75 px-5 py-4 backdrop-blur-md">
+          <div className="absolute bottom-6 left-6 right-6 z-10 flex items-end justify-between border border-white/15 bg-charcoal/80 px-5 py-4 backdrop-blur-md">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
                 Signature Piece

@@ -1,4 +1,6 @@
 import type { NextRequest } from "next/server";
+import { connectToDatabase } from "@/app/lib/mongodb";
+import { BespokeOrderModel } from "@/app/models/BespokeOrderModel";
 import type { BespokeOrderPayload } from "@/app/types/atelier";
 
 export async function POST(request: NextRequest) {
@@ -14,11 +16,22 @@ export async function POST(request: NextRequest) {
 
     const randomDigits = Math.floor(1000 + Math.random() * 9000);
     const orderCode = `VJ-BSP-${randomDigits}`;
+    const status = "Received — Pending Atelier Review" as const;
+
+    const db = await connectToDatabase();
+    if (db) {
+      await BespokeOrderModel.create({
+        orderCode,
+        ...body,
+        measurements: { ...body.measurements },
+        status,
+      });
+    }
 
     return Response.json(
       {
         orderCode,
-        status: "Received — Pending Atelier Review",
+        status,
         estimatedTimeline: "14 – 21 working days (includes first basted fitting)",
         createdAt: new Date().toISOString(),
         summary: body,

@@ -1,8 +1,38 @@
 import type { NextRequest } from "next/server";
 import { RTW_PRODUCTS } from "@/app/data/atelier-data";
+import { connectToDatabase } from "@/app/lib/mongodb";
+import { ProductModel, type IProductDoc } from "@/app/models/ProductModel";
 
 export async function GET(request: NextRequest) {
   const category = request.nextUrl.searchParams.get("category");
+
+  try {
+    const db = await connectToDatabase();
+    if (db) {
+      const count = await ProductModel.countDocuments();
+      if (count === 0) {
+        await ProductModel.insertMany(
+          RTW_PRODUCTS.map(({ id: _id, ...rest }) => rest)
+        );
+      }
+
+      const filter =
+        category && category !== "All"
+          ? { category: category as IProductDoc["category"] }
+          : {};
+      const docs = await ProductModel.find(filter)
+        .sort({ createdAt: -1 })
+        .lean();
+
+      const products = docs.map((doc) => ({
+        ...doc,
+        id: String(doc._id),
+      }));
+      return Response.json({ products });
+    }
+  } catch {
+    // Fallback to static catalog if MongoDB is unreachable
+  }
 
   const products =
     category && category !== "All"

@@ -5,10 +5,10 @@ import type {
 } from "@/app/types/atelier";
 
 export const ATELIER_BANK_DETAILS = {
-  bankName: "Zenith Bank Plc",
-  accountName: "Vick Jacobs Bespoke Atelier Ltd",
-  accountNumber: "1018472950",
-  atelierAddress: "Suite 4, Kpansia Luxury Arcade, Yenagoa, Bayelsa State",
+  bankName: "Kuda Bank Plc",
+  accountName: "Nicholas Duadei (manager)",
+  accountNumber: "2011208112",
+  atelierAddress: "No. 6, Okolobo-ama, Amassoma, Bayelsa State",
   hours: "Monday – Saturday · 9:00 AM – 6:30 PM WAT",
 };
 

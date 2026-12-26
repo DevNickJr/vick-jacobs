@@ -317,7 +317,7 @@ export default function ConsultationPage() {
                     <Input
                       id="con-phone"
                       required
-                      placeholder="+234 803 000 0000"
+                      placeholder="+234 903 460 5784"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                     />

@@ -1,5 +1,7 @@
 import type { NextRequest } from "next/server";
 import { ATELIER_BANK_DETAILS } from "@/app/data/atelier-data";
+import { connectToDatabase } from "@/app/lib/mongodb";
+import { RtwOrderModel } from "@/app/models/RtwOrderModel";
 import type { RtwOrderPayload } from "@/app/types/atelier";
 
 export async function POST(request: NextRequest) {
@@ -16,6 +18,16 @@ export async function POST(request: NextRequest) {
     const randomDigits = Math.floor(10000 + Math.random() * 90000);
     const orderNumber = `VJ-RTW-${randomDigits}`;
     const paymentReference = `VJA-${randomDigits}`;
+
+    const db = await connectToDatabase();
+    if (db) {
+      await RtwOrderModel.create({
+        orderNumber,
+        paymentReference,
+        ...body,
+        status: "Awaiting Transfer Confirmation",
+      });
+    }
 
     return Response.json(
       {

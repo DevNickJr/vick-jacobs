@@ -256,7 +256,7 @@ export default function BespokePage() {
                 <Input
                   id="bsp-name"
                   required
-                  placeholder="e.g. Pereowei Douglas"
+                  placeholder="e.g. Nicholas Victor"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                 />
@@ -266,7 +266,7 @@ export default function BespokePage() {
                 <Input
                   id="bsp-phone"
                   required
-                  placeholder="+234 803 000 0000"
+                  placeholder="+234 903 460 5784"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                 />
@@ -352,11 +352,10 @@ export default function BespokePage() {
                     key={u}
                     type="button"
                     onClick={() => setUnit(u)}
-                    className={`px-3 py-1.5 font-mono text-[11px] uppercase cursor-pointer ${
-                      unit === u
-                        ? "bg-charcoal text-background"
-                        : "bg-background text-muted-foreground"
-                    }`}
+                    className={`px-3 py-1.5 font-mono text-[11px] uppercase cursor-pointer ${unit === u
+                      ? "bg-charcoal text-background"
+                      : "bg-background text-muted-foreground"
+                      }`}
                   >
                     {u === "in" ? "Inches (in)" : "Centimeters (cm)"}
                   </button>
@@ -542,9 +541,9 @@ export default function BespokePage() {
                             {header.isPlaceholder
                               ? null
                               : flexRender(
-                                  header.column.columnDef.header,
-                                  header.getContext()
-                                )}
+                                header.column.columnDef.header,
+                                header.getContext()
+                              )}
                           </th>
                         ))}
                       </tr>

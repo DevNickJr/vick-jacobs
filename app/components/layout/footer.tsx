@@ -53,6 +53,11 @@ export function Footer() {
                 Ready-to-Wear Shop
               </Link>
             </li>
+            <li>
+              <Link href="/admin" className="hover:text-gold transition-colors">
+                Atelier Admin Portal
+              </Link>
+            </li>
           </ul>
         </div>
 
