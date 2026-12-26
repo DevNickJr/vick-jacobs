@@ -20,18 +20,18 @@ export default function HomePage() {
       {/* 1. Full-Screen Editorial Hero */}
       <GsapHero heroImage={heroImage} />
 
-      {/* 2. Brand Story: Craftsmanship in Yenagoa */}
+      {/* 2. Brand Story: Craftsmanship in Amassoma */}
       <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
         <div className="grid items-center gap-16 lg:grid-cols-12">
           <EditorialReveal className="lg:col-span-6">
             <div className="relative border border-border bg-surface p-4">
               <img
                 src="/vicks-clothier/web/Nick6.jpg"
-                alt="Vick Jacobs Yenagoa Atelier Tailoring"
+                alt="Vick Jacobs Amassoma Atelier Tailoring"
                 className="aspect-[4/5] w-full object-cover object-top"
               />
               <div className="mt-4 flex items-center justify-between border-t border-border pt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                <span>Kpansia Atelier · Yenagoa</span>
+                <span>Amassoma Atelier · Bayelsa</span>
                 <span>18+ Hours Hand-Finishing</span>
               </div>
             </div>
@@ -44,7 +44,7 @@ export default function HomePage() {
               <span className="italic text-brown">Architectural Cut.</span>
             </h2>
             <p className="text-base leading-relaxed text-muted-foreground">
-              Founded in Yenagoa, Bayelsa State,{" "}
+              Founded in Amassoma, Bayelsa State,{" "}
               <strong className="font-medium text-foreground">
                 Vick Jacobs
               </strong>{" "}
@@ -155,7 +155,7 @@ export default function HomePage() {
             <h3 className="font-serif text-2xl">2. Precision Measurements</h3>
             <p className="text-sm leading-relaxed text-background/70">
               Submit your exact measurements online with our guided form or book
-              a private fitting at our Yenagoa studio.
+              a private fitting at our Amassoma studio.
             </p>
           </div>
           <div className="flex flex-col justify-between space-y-4">

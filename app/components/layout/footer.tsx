@@ -16,7 +16,7 @@ export function Footer() {
             VICK JACOBS
           </p>
           <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.28em] text-gold">
-            Bespoke Menswear Atelier · Yenagoa
+            Bespoke Menswear Atelier · Amassoma
           </p>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-background/70">
             Hand-cut Nigerian Senator wear, executive full-canvas suiting, and
@@ -63,7 +63,7 @@ export function Footer() {
 
         <div className="lg:col-span-4">
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold">
-            Yenagoa Flagship
+            Amassoma Flagship
           </p>
           <div className="mt-4 space-y-3 text-sm text-background/80">
             <p className="flex items-start gap-2.5">
@@ -94,7 +94,7 @@ export function Footer() {
             rights reserved.
           </span>
           <span className="font-mono text-[11px]">
-            Yenagoa, Bayelsa State · Nigeria
+            Amassoma, Bayelsa State · Nigeria
           </span>
         </div>
       </div>

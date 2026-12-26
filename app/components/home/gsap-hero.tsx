@@ -12,13 +12,13 @@ interface GsapHeroProps {
 }
 
 export function GsapHero({ heroImage: herr }: GsapHeroProps) {
-  const [randomNum, setRandomNum] = useState<number | null>(null);
+  const [randomNum, setRandomNum] = useState<number | null>(3);
 
   useEffect(() => {
     setRandomNum(Math.floor(Math.random() * 12) + 1);
   }, []);
 
-  const heroImage = `/vicks-clothier/web/Nick${randomNum == 8 ? 3 : randomNum}.jpg`;
+  const heroImage = `/vicks-clothier/web/Nick${(randomNum == 8 || randomNum == 6) ? 3 : randomNum}.jpg`;
 
   const containerRef = useRef<HTMLElement>(null);
   const imageWrapRef = useRef<HTMLDivElement>(null);
@@ -106,7 +106,7 @@ export function GsapHero({ heroImage: herr }: GsapHeroProps) {
         <div className="relative z-10 flex flex-col justify-between px-6 py-14 lg:col-span-6 lg:px-10 lg:py-20">
           <div className="hero-stagger inline-flex w-fit items-center gap-2 border border-gold/40 bg-gold/10 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.26em] text-gold">
             <Sparkles className="h-3 w-3" />
-            Yenagoa, Bayelsa State · Est. Atelier
+            Amassoma, Bayelsa State · Est. Atelier
           </div>
 
           <div className="my-10 space-y-6">
@@ -122,7 +122,7 @@ export function GsapHero({ heroImage: herr }: GsapHeroProps) {
             <p className="hero-stagger max-w-lg text-base leading-relaxed text-background/75 sm:text-lg">
               Custom-tailored Nigerian Senator wear, executive full-canvas
               suiting, and refined casual luxury—handcrafted stitch by stitch in
-              Yenagoa for the modern gentleman.
+              Amassoma for the modern gentleman.
             </p>
             <div className="hero-stagger flex flex-wrap items-center gap-4 pt-2">
               <Link href="/bespoke">
@@ -160,7 +160,7 @@ export function GsapHero({ heroImage: herr }: GsapHeroProps) {
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
                 03 · Fittings
               </p>
-              <p className="mt-1 text-background/80">Yenagoa &amp; Virtual</p>
+              <p className="mt-1 text-background/80">Amassoma &amp; Virtual</p>
             </div>
           </div>
         </div>

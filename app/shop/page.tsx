@@ -16,8 +16,9 @@ const SHOP_CATEGORIES = [
   "All",
   "Traditional / Native",
   "Formal Suits",
-  "Shirts & Trousers",
   "Casual Luxury",
+  "Streetwear",
+  "Shirts & Trousers",
 ];
 
 function ProductCard({ product }: { product: Product }) {
@@ -116,7 +117,7 @@ export default function ShopPage() {
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
             Standard-sized Senator ensembles, crisp Egyptian cotton dress
-            shirts, and Gurkha trousers cut to our Yenagoa house block. Book
+            shirts, and Gurkha trousers cut to our Amassoma house block. Book
             your pieces and complete payment via direct bank transfer.
           </p>
         </div>
@@ -137,7 +138,7 @@ export default function ShopPage() {
           </p>
           <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
             <ShieldCheck className="h-3.5 w-3.5 text-gold" />
-            Complimentary hem adjustment in Yenagoa
+            Complimentary hem adjustment in Amassoma
           </p>
         </div>
       </div>

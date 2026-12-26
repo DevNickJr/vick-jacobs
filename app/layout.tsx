@@ -37,14 +37,14 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://vickjacobs.com"
   ),
   title: {
-    default: "VICK JACOBS | Bespoke Menswear Atelier — Yenagoa, Bayelsa",
+    default: "VICK JACOBS | Bespoke Menswear Atelier — Amassoma, Bayelsa",
     template: "%s | VICK JACOBS Bespoke Atelier",
   },
   description:
-    "Custom-tailored Nigerian Senator wear, executive full-canvas suits, and luxury ready-to-wear menswear handcrafted in Yenagoa, Bayelsa State.",
+    "Custom-tailored Nigerian Senator wear, executive full-canvas suits, and luxury ready-to-wear menswear handcrafted in Amassoma, Bayelsa State.",
   keywords: [
     "Vick Jacobs",
-    "Bespoke Menswear Yenagoa",
+    "Bespoke Menswear Amassoma",
     "Bayelsa Fashion Designer",
     "Nigerian Senator Wear",
     "Custom Suits Nigeria",
@@ -54,9 +54,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_NG",
     siteName: "VICK JACOBS Bespoke Atelier",
-    title: "VICK JACOBS | Bespoke Menswear Atelier — Yenagoa, Bayelsa",
+    title: "VICK JACOBS | Bespoke Menswear Atelier — Amassoma, Bayelsa",
     description:
-      "Hand-cut Nigerian Senator ensembles, full-canvas suiting, and refined casual luxury tailored in Yenagoa, Bayelsa State.",
+      "Hand-cut Nigerian Senator ensembles, full-canvas suiting, and refined casual luxury tailored in Amassoma, Bayelsa State.",
     images: [
       {
         url: "/vicks-clothier/web/Nick12.jpg",
@@ -74,9 +74,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "VICK JACOBS | Bespoke Menswear Atelier — Yenagoa, Bayelsa",
+    title: "VICK JACOBS | Bespoke Menswear Atelier — Amassoma, Bayelsa",
     description:
-      "Custom-tailored Nigerian Senator wear, bespoke suits, and luxury ready-to-wear menswear handcrafted in Yenagoa.",
+      "Custom-tailored Nigerian Senator wear, bespoke suits, and luxury ready-to-wear menswear handcrafted in Amassoma.",
     images: ["/vicks-clothier/web/Nick12.jpg"],
   },
 };

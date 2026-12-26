@@ -33,7 +33,7 @@ export function Navbar() {
             VICK JACOBS
           </span>
           <span className="mt-1 text-[9px] font-mono uppercase tracking-[0.34em] text-brown">
-            Yenagoa · Bespoke
+            Amassoma · Bespoke
           </span>
         </Link>
 

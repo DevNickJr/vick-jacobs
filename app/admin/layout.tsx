@@ -72,7 +72,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             </h1>
             <p className="text-xs leading-relaxed text-muted-foreground">
               Manage Lookbook plates, Ready-to-Wear inventory, Bespoke
-              commissions, and Yenagoa fittings.
+              commissions, and Amassoma fittings.
             </p>
           </div>
 

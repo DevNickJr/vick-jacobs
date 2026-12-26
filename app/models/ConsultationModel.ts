@@ -5,7 +5,7 @@ export interface IConsultationDoc {
   fullName: string;
   email: string;
   phone: string;
-  mode: "In-Person (Yenagoa Atelier)" | "Virtual Video Fitting";
+  mode: "In-Person (Amassoma Atelier)" | "Virtual Video Fitting";
   serviceInterest: string;
   date: string;
   timeSlot: string;
@@ -22,7 +22,7 @@ const ConsultationSchema = new Schema<IConsultationDoc>(
     phone: { type: String, required: true },
     mode: {
       type: String,
-      enum: ["In-Person (Yenagoa Atelier)", "Virtual Video Fitting"],
+      enum: ["In-Person (Amassoma Atelier)", "Virtual Video Fitting"],
       required: true,
     },
     serviceInterest: { type: String, required: true },

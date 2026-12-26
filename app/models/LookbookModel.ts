@@ -3,7 +3,11 @@ import mongoose, { Schema, type Model } from "mongoose";
 export interface ILookbookDoc {
   title: string;
   subtitle: string;
-  category: "Traditional / Native" | "Formal Suits" | "Casual Luxury";
+  category:
+    | "Traditional / Native"
+    | "Formal Suits"
+    | "Casual Luxury"
+    | "Streetwear";
   fabric: string;
   origin: string;
   craftNotes: string;
@@ -21,11 +25,16 @@ const LookbookSchema = new Schema<ILookbookDoc>(
     subtitle: { type: String, required: true },
     category: {
       type: String,
-      enum: ["Traditional / Native", "Formal Suits", "Casual Luxury"],
+      enum: [
+        "Traditional / Native",
+        "Formal Suits",
+        "Casual Luxury",
+        "Streetwear",
+      ],
       required: true,
     },
     fabric: { type: String, required: true },
-    origin: { type: String, default: "Handcrafted in Yenagoa" },
+    origin: { type: String, default: "Handcrafted in Amassoma" },
     craftNotes: { type: String, required: true },
     image: { type: String, required: true },
     gallery: { type: [String], default: [] },

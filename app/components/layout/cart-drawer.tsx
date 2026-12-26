@@ -110,7 +110,7 @@ export function CartDrawer() {
                       : "Transfer Instructions"}
                 </p>
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                  Ready-to-Wear · Yenagoa Dispatch
+                  Ready-to-Wear · Amassoma Dispatch
                 </p>
               </div>
               <button

@@ -1,7 +1,8 @@
 export type StyleCategory =
   | "Traditional / Native"
   | "Formal Suits"
-  | "Casual Luxury";
+  | "Casual Luxury"
+  | "Streetwear";
 
 export interface LookbookItem {
   id: string;
@@ -87,7 +88,7 @@ export interface ConsultationPayload {
   fullName: string;
   email: string;
   phone: string;
-  mode: "In-Person (Yenagoa Atelier)" | "Virtual Video Fitting";
+  mode: "In-Person (Amassoma Atelier)" | "Virtual Video Fitting";
   serviceInterest: string;
   date: string;
   timeSlot: string;

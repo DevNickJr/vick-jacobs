@@ -7,6 +7,7 @@ export interface IProductDoc {
     | "Traditional / Native"
     | "Formal Suits"
     | "Casual Luxury"
+    | "Streetwear"
     | "Shirts & Trousers";
   priceNgn: number;
   fabric: string;
@@ -28,6 +29,7 @@ const ProductSchema = new Schema<IProductDoc>(
         "Traditional / Native",
         "Formal Suits",
         "Casual Luxury",
+        "Streetwear",
         "Shirts & Trousers",
       ],
       required: true,
@@ -43,7 +45,7 @@ const ProductSchema = new Schema<IProductDoc>(
     inStock: { type: Boolean, default: true },
     leadTime: {
       type: String,
-      default: "Dispatches in 48 hours from Yenagoa",
+      default: "Dispatches in 48 hours from Amassoma",
     },
   },
   { timestamps: true }

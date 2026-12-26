@@ -55,8 +55,8 @@ export default function ConsultationPage() {
   const upcomingDays = getUpcomingDays(10);
 
   const [mode, setMode] = useState<
-    "In-Person (Yenagoa Atelier)" | "Virtual Video Fitting"
-  >("In-Person (Yenagoa Atelier)");
+    "In-Person (Amassoma Atelier)" | "Virtual Video Fitting"
+  >("In-Person (Amassoma Atelier)");
   const [selectedDate, setSelectedDate] = useState(upcomingDays[0].iso);
   const [selectedSlot, setSelectedSlot] = useState(CONSULTATION_TIME_SLOTS[0]);
   const [serviceInterest, setServiceInterest] = useState(SERVICE_INTERESTS[0]);
@@ -98,7 +98,7 @@ export default function ConsultationPage() {
               Book a Fitting
             </h1>
             <p className="text-base leading-relaxed text-muted-foreground">
-              Meet with our Master Tailor at our Kpansia, Yenagoa showroom for
+              Meet with our Master Tailor at our Amassoma, Bayelsa showroom for
               fabric swatches and anatomical measuring—or schedule a guided
               virtual video fitting from anywhere in the world.
             </p>
@@ -126,7 +126,7 @@ export default function ConsultationPage() {
               Direct WhatsApp Concierge
             </h2>
             <p className="text-xs leading-relaxed text-background/75">
-              Message our Yenagoa fitting desk directly with your selected date,
+              Message our Amassoma fitting desk directly with your selected date,
               mode, and style interest pre-filled.
             </p>
             <a
@@ -202,7 +202,7 @@ export default function ConsultationPage() {
                 <div className="grid gap-3 sm:grid-cols-2">
                   {(
                     [
-                      "In-Person (Yenagoa Atelier)",
+                      "In-Person (Amassoma Atelier)",
                       "Virtual Video Fitting",
                     ] as const
                   ).map((option) => (

@@ -74,7 +74,7 @@ export function AtelierReelsSection() {
         <div className="space-y-3">
           <Badge variant="gold">
             <Film className="mr-1.5 h-3 w-3" />
-            In Motion · Yenagoa Studio
+            In Motion · Amassoma Studio
           </Badge>
           <h2 className="font-serif text-4xl font-medium tracking-tight sm:text-5xl">
             Atelier Reels &amp; Behind the Scenes

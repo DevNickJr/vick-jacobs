@@ -61,7 +61,7 @@ export default function BespokePage() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [city, setCity] = useState("Yenagoa, Bayelsa");
+  const [city, setCity] = useState("Amassoma, Bayelsa");
   const [styleType, setStyleType] = useState(STYLE_OPTIONS[0]);
   const [fabricPreference, setFabricPreference] = useState(FABRIC_OPTIONS[0]);
   const [occasionDate, setOccasionDate] = useState("");
@@ -177,7 +177,7 @@ export default function BespokePage() {
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Your bespoke specification has been received by our Master Cutter in
-            Yenagoa. Reference Code:{" "}
+            Amassoma. Reference Code:{" "}
             <strong className="font-mono text-foreground">
               {confirmation.orderCode}
             </strong>
@@ -237,7 +237,7 @@ export default function BespokePage() {
         </h1>
         <p className="text-base leading-relaxed text-muted-foreground">
           Select your silhouette, enter your body measurements using our
-          interactive guide, and attach inspiration photos. Our Yenagoa pattern
+          interactive guide, and attach inspiration photos. Our Amassoma pattern
           makers review every specification personally.
         </p>
       </div>

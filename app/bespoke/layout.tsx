@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export const metadata: Metadata = {
   title: "Bespoke Commission & Measurements",
   description:
-    "Commission a custom-tailored Senator outfit or suit from Yenagoa. Submit your measurements and inspiration photos online.",
+    "Commission a custom-tailored Senator outfit or suit from Amassoma. Submit your measurements and inspiration photos online.",
   openGraph: {
     title: "Bespoke Commission | VICK JACOBS Bespoke Atelier",
     description:

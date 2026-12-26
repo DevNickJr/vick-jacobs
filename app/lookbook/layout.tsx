@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export const metadata: Metadata = {
   title: "Editorial Lookbook",
   description:
-    "Explore signature Senator two-pieces, full-canvas suiting, and casual luxury crafted by Vick Jacobs in Yenagoa.",
+    "Explore signature Senator two-pieces, full-canvas suiting, and casual luxury crafted by Vick Jacobs in Amassoma.",
   openGraph: {
     title: "The Lookbook | VICK JACOBS Bespoke Atelier",
     description:

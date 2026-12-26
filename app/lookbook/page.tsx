@@ -22,6 +22,7 @@ const CATEGORIES = [
   "Traditional / Native",
   "Formal Suits",
   "Casual Luxury",
+  "Streetwear",
 ];
 
 function LookbookContent() {

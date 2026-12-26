@@ -111,8 +111,9 @@ export default function AdminShopPage() {
                   Traditional / Native
                 </option>
                 <option value="Formal Suits">Formal Suits</option>
-                <option value="Shirts & Trousers">Shirts &amp; Trousers</option>
                 <option value="Casual Luxury">Casual Luxury</option>
+                <option value="Streetwear">Streetwear</option>
+                <option value="Shirts & Trousers">Shirts &amp; Trousers</option>
               </select>
             </div>
             <div className="space-y-1.5">

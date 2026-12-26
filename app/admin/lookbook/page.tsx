@@ -121,6 +121,7 @@ export default function AdminLookbookPage() {
               <option value="Traditional / Native">Traditional / Native</option>
               <option value="Formal Suits">Formal Suits</option>
               <option value="Casual Luxury">Casual Luxury</option>
+              <option value="Streetwear">Streetwear</option>
             </select>
           </div>
           <div className="space-y-1.5">
