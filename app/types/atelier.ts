@@ -12,6 +12,7 @@ export interface LookbookItem {
   origin: string;
   craftNotes: string;
   image: string;
+  gallery?: string[];
   aspect: "portrait" | "tall" | "square";
   featured?: boolean;
 }

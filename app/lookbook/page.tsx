@@ -31,6 +31,7 @@ function LookbookContent() {
     initialCat && CATEGORIES.includes(initialCat) ? initialCat : "All"
   );
   const [selectedItem, setSelectedItem] = useState<LookbookItem | null>(null);
+  const [activeImage, setActiveImage] = useState<string>("");
   const [zoomed, setZoomed] = useState(false);
   const [panOrigin, setPanOrigin] = useState({ x: 50, y: 50 });
 
@@ -89,6 +90,7 @@ function LookbookContent() {
               transition={{ duration: 0.45, delay: idx * 0.06 }}
               onClick={() => {
                 setSelectedItem(item);
+                setActiveImage(item.image);
                 setZoomed(false);
               }}
               className="group cursor-pointer border border-border bg-surface-elevated transition-colors hover:border-charcoal"
@@ -99,6 +101,11 @@ function LookbookContent() {
                   alt={item.title}
                   className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
+                {item.gallery && item.gallery.length > 1 && (
+                  <span className="absolute left-3 top-3 border border-border bg-background/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-brown">
+                    {item.gallery.length} Angles
+                  </span>
+                )}
                 <div className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center border border-border bg-background/90 text-foreground opacity-0 transition-opacity group-hover:opacity-100">
                   <Maximize2 className="h-4 w-4" />
                 </div>
@@ -138,7 +145,7 @@ function LookbookContent() {
                 className="relative aspect-[4/5] max-h-[82vh] w-full overflow-hidden bg-charcoal md:col-span-7 cursor-zoom-in"
               >
                 <img
-                  src={selectedItem.image}
+                  src={activeImage || selectedItem.image}
                   alt={selectedItem.title}
                   style={
                     zoomed
@@ -211,6 +218,36 @@ function LookbookContent() {
                         {selectedItem.craftNotes}
                       </p>
                     </div>
+                    {selectedItem.gallery && selectedItem.gallery.length > 1 && (
+                      <div>
+                        <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                          Additional Angles ({selectedItem.gallery.length})
+                        </p>
+                        <div className="grid grid-cols-4 gap-2">
+                          {selectedItem.gallery.map((src, i) => (
+                            <button
+                              key={`${src}-${i}`}
+                              type="button"
+                              onClick={() => {
+                                setActiveImage(src);
+                                setZoomed(false);
+                              }}
+                              className={`aspect-square overflow-hidden border cursor-pointer ${
+                                (activeImage || selectedItem.image) === src
+                                  ? "border-charcoal ring-1 ring-gold"
+                                  : "border-border opacity-75 hover:opacity-100"
+                              }`}
+                            >
+                              <img
+                                src={src}
+                                alt={`${selectedItem.title} angle ${i + 1}`}
+                                className="h-full w-full object-cover object-top"
+                              />
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
 

@@ -8,6 +8,7 @@ export interface ILookbookDoc {
   origin: string;
   craftNotes: string;
   image: string;
+  gallery?: string[];
   videoUrl?: string;
   aspect: "portrait" | "tall" | "square";
   featured?: boolean;
@@ -27,6 +28,7 @@ const LookbookSchema = new Schema<ILookbookDoc>(
     origin: { type: String, default: "Handcrafted in Yenagoa" },
     craftNotes: { type: String, required: true },
     image: { type: String, required: true },
+    gallery: { type: [String], default: [] },
     videoUrl: { type: String },
     aspect: {
       type: String,

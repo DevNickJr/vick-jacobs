@@ -5,16 +5,16 @@ import {
   RTW_PRODUCTS,
 } from "@/app/data/atelier-data";
 import { GsapHero } from "@/app/components/home/gsap-hero";
+import { AtelierReelsSection } from "@/app/components/home/atelier-reels";
 import { EditorialReveal } from "@/app/components/motion/editorial-reveal";
 import { Button } from "@/app/components/ui/button";
 import { Badge } from "@/app/components/ui/badge";
 import { formatNaira } from "@/app/lib/utils";
 
-export default function HomePage() {
-  const randomInt = Math.floor(Math.random() * 12) + 1;
-  const previewProducts = RTW_PRODUCTS.slice(0, 3);
-  const heroImage = `/vicks-clothier/web/Nick${randomInt == 8 ? 3 : randomInt}.jpg`;
+const previewProducts = RTW_PRODUCTS.slice(0, 3);
+const heroImage = `/vicks-clothier/web/Nick3.jpg`;
 
+export default function HomePage() {
   return (
     <div className="bg-background text-foreground">
       {/* 1. Full-Screen Editorial Hero */}
@@ -136,7 +136,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Bespoke Experience & Ready-to-Wear Preview */}
+      {/* 4. Atelier Reels & Behind the Scenes */}
+      <AtelierReelsSection />
+
+      {/* 5. Bespoke Experience & Ready-to-Wear Preview */}
       <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
         <EditorialReveal className="grid gap-8 border border-border bg-charcoal p-8 text-background lg:grid-cols-3 lg:p-12">
           <div className="space-y-3 border-b border-white/10 pb-6 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">

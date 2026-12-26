@@ -11,7 +11,10 @@ interface GsapHeroProps {
   heroImage: string;
 }
 
-export function GsapHero({ heroImage }: GsapHeroProps) {
+export function GsapHero({ heroImage: herr }: GsapHeroProps) {
+  const randomInt = Math.floor(Math.random() * 12) + 1;
+  const heroImage = `/vicks-clothier/web/Nick${randomInt == 8 ? 3 : randomInt}.jpg`;
+
   const containerRef = useRef<HTMLElement>(null);
   const imageWrapRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -162,7 +165,7 @@ export function GsapHero({ heroImage }: GsapHeroProps) {
           <div ref={imageWrapRef} className="absolute inset-0">
             <img
               ref={imgRef}
-              src={heroImage}
+              src={heroImage || herr}
               alt="Vick Jacobs Signature Bespoke Menswear"
               className="h-full w-full object-cover object-top will-change-transform"
             />
