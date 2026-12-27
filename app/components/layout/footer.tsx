@@ -54,6 +54,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/studio" className="hover:text-gold transition-colors">
+                Studio &amp; Behind the Scenes
+              </Link>
+            </li>
+            <li>
               <Link href="/admin" className="hover:text-gold transition-colors">
                 Atelier Admin Portal
               </Link>

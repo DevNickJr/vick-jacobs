@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { href: "/bespoke", label: "Bespoke" },
   { href: "/consultation", label: "Consultation" },
   { href: "/shop", label: "Ready-to-Wear" },
+  { href: "/studio", label: "Studio" },
 ];
 
 export function Navbar() {
@@ -115,7 +116,7 @@ export function Navbar() {
                         : "text-muted-foreground"
                     )}
                   >
-                    {link.label}
+                    {link.label === 'Studio' ? 'Studio & Behind the Scenes' : link.label}
                   </Link>
                 );
               })}
