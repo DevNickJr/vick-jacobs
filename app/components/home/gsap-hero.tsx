@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,18 +11,12 @@ interface GsapHeroProps {
   heroImage: string;
 }
 
-export function GsapHero({ heroImage: herr }: GsapHeroProps) {
-  const [randomNum, setRandomNum] = useState<number | null>(3);
-
-  useEffect(() => {
-    setRandomNum(Math.floor(Math.random() * 12) + 1);
-  }, []);
-
-  const heroImage = `/vicks-clothier/web/Nick${(randomNum == 8 || randomNum == 6) ? 3 : randomNum}.jpg`;
-
+export function GsapHero({ heroImage }: GsapHeroProps) {
   const containerRef = useRef<HTMLElement>(null);
-  const imageWrapRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const card3dRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
+  const plaqueRef = useRef<HTMLDivElement>(null);
   const goldLineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -33,26 +27,28 @@ export function GsapHero({ heroImage: herr }: GsapHeroProps) {
         defaults: { ease: "power3.out" },
       });
 
-      if (imageWrapRef.current && imgRef.current) {
+      if (card3dRef.current && imgRef.current) {
+        gsap.set(card3dRef.current, { transformPerspective: 1200 });
+
         tl.fromTo(
-          imageWrapRef.current,
-          { clipPath: "inset(12% 0% 12% 0%)", opacity: 0.4 },
+          card3dRef.current,
           {
-            clipPath: "inset(0% 0% 0% 0%)",
+            y: 28,
+            scale: 0.96,
+            opacity: 0,
+          },
+          {
+            y: 0,
+            scale: 1,
             opacity: 1,
-            duration: 1.15,
+            duration: 1.1,
             ease: "power4.out",
-            clearProps: "clipPath,opacity",
           },
           0
         ).fromTo(
           imgRef.current,
-          { scale: 1.14 },
-          {
-            scale: 1,
-            duration: 1.4,
-            ease: "power3.out",
-          },
+          { scale: 1.12 },
+          { scale: 1.03, duration: 1.3, ease: "power3.out" },
           0
         );
       }
@@ -68,28 +64,79 @@ export function GsapHero({ heroImage: herr }: GsapHeroProps) {
 
       tl.fromTo(
         ".hero-stagger",
-        { y: 36, opacity: 0 },
+        {
+          y: 32,
+          opacity: 0,
+        },
         {
           y: 0,
           opacity: 1,
           duration: 0.85,
-          stagger: 0.11,
+          stagger: 0.1,
           clearProps: "transform,opacity",
         },
         0.1
       );
 
+      // Subtle vertical image parallax only (keeps 3D card upright & straight)
       if (imgRef.current && containerRef.current) {
         gsap.to(imgRef.current, {
-          yPercent: 10,
+          yPercent: 6,
           ease: "none",
           scrollTrigger: {
             trigger: containerRef.current,
             start: "top top",
             end: "bottom top",
-            scrub: 0.8,
+            scrub: true,
           },
         });
+      }
+
+      // Interactive 3D cursor-following tilt across the entire hero section
+      const heroEl = containerRef.current;
+      const card = card3dRef.current;
+      const plaque = plaqueRef.current;
+
+      if (heroEl && card) {
+        const rotX = gsap.quickTo(card, "rotateX", {
+          duration: 0.45,
+          ease: "power3.out",
+        });
+        const rotY = gsap.quickTo(card, "rotateY", {
+          duration: 0.45,
+          ease: "power3.out",
+        });
+        const plaqueX = plaque
+          ? gsap.quickTo(plaque, "x", { duration: 0.45, ease: "power3.out" })
+          : null;
+        const plaqueY = plaque
+          ? gsap.quickTo(plaque, "y", { duration: 0.45, ease: "power3.out" })
+          : null;
+
+        const handleMove = (e: MouseEvent) => {
+          const rect = heroEl.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          rotY(nx * 16);
+          rotX(-ny * 12);
+          plaqueX?.(nx * 20);
+          plaqueY?.(ny * 12);
+        };
+
+        const handleLeave = () => {
+          rotY(0);
+          rotX(0);
+          plaqueX?.(0);
+          plaqueY?.(0);
+        };
+
+        heroEl.addEventListener("mousemove", handleMove);
+        heroEl.addEventListener("mouseleave", handleLeave);
+
+        return () => {
+          heroEl.removeEventListener("mousemove", handleMove);
+          heroEl.removeEventListener("mouseleave", handleLeave);
+        };
       }
     }, containerRef);
 
@@ -165,32 +212,54 @@ export function GsapHero({ heroImage: herr }: GsapHeroProps) {
           </div>
         </div>
 
-        {/* Right Full-Height Signature Outfit Showcase */}
-        <div className="relative min-h-[540px] overflow-hidden border-t border-white/10 lg:col-span-6 lg:min-h-[calc(100vh-5rem)] lg:border-l lg:border-t-0">
-          <div ref={imageWrapRef} className="absolute inset-0">
-            <img
-              ref={imgRef}
-              src={heroImage || herr}
-              alt="Vick Jacobs Signature Bespoke Menswear"
-              className="h-full w-full object-cover object-top will-change-transform"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/15 to-transparent lg:bg-gradient-to-r lg:from-charcoal/55 lg:via-transparent lg:to-transparent" />
-          </div>
-          <div className="hero-stagger absolute bottom-6 left-6 right-6 z-10 flex items-end justify-between border border-white/15 bg-charcoal/80 px-5 py-4 backdrop-blur-md">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                Signature Piece
-              </p>
-              <p className="mt-0.5 font-serif text-xl text-background">
-                Atelier Archive · Monochrome Bouclé
-              </p>
+        {/* Right 3D Perspective Garment Stage */}
+        <div
+          ref={stageRef}
+          style={{ perspective: "1200px" }}
+          className="relative flex min-h-[540px] items-center justify-center overflow-hidden border-t border-white/10 p-6 lg:col-span-6 lg:min-h-[calc(100vh-5rem)] lg:border-l lg:border-t-0 lg:p-10"
+        >
+          <div
+            ref={card3dRef}
+            style={{ transformStyle: "preserve-3d" }}
+            className="relative h-[500px] w-full max-w-lg border border-gold/30 bg-charcoal shadow-2xl will-change-transform lg:h-[640px]"
+          >
+            <div className="absolute inset-0 overflow-hidden">
+              <img
+                ref={imgRef}
+                src={heroImage}
+                alt="Vick Jacobs Signature Bespoke Menswear"
+                className="h-full w-full object-cover object-top will-change-transform"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/10 to-transparent" />
             </div>
-            <Link
-              href="/lookbook"
-              className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold hover:underline"
+
+            {/* Inner 3D Gold Architectural Frame */}
+            <div
+              style={{ transform: "translateZ(24px)" }}
+              className="pointer-events-none absolute inset-4 border border-gold/25"
+            />
+
+            {/* Floating 3D Caption Plaque */}
+            <div
+              ref={plaqueRef}
+              style={{ transform: "translateZ(48px)" }}
+              className="absolute bottom-6 left-6 right-6 z-10 flex items-end justify-between border border-white/15 bg-charcoal/85 px-5 py-4 backdrop-blur-md shadow-xl"
             >
-              View Plate &rarr;
-            </Link>
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
+                  Signature Piece
+                </p>
+                <p className="mt-0.5 font-serif text-xl text-background">
+                  Atelier Archive · Monochrome Bouclé
+                </p>
+              </div>
+              <Link
+                href="/lookbook"
+                className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold hover:underline"
+              >
+                View Plate &rarr;
+              </Link>
+            </div>
           </div>
         </div>
       </div>

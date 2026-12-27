@@ -6,12 +6,22 @@ import {
   RTW_PRODUCTS,
 } from "@/app/data/atelier-data";
 import { GsapHero } from "@/app/components/home/gsap-hero";
+import { Gsap3DShowcase } from "@/app/components/home/gsap-3d-showcase";
+import { Gsap3DCylinder } from "@/app/components/home/gsap-3d-cylinder";
+import { GsapZDepthGallery } from "@/app/components/home/gsap-z-depth-gallery";
 import { EditorialReveal } from "@/app/components/motion/editorial-reveal";
 import { Button } from "@/app/components/ui/button";
-import { Badge } from "@/app/components/ui/badge";
 import { formatNaira } from "@/app/lib/utils";
 
 const previewProducts = RTW_PRODUCTS.slice(0, 3);
+const cylinderItems = LOOKBOOK_ITEMS.slice(0, 8);
+const zDepthItems = [
+  LOOKBOOK_ITEMS.find((i) => i.id === "lb-13"),
+  LOOKBOOK_ITEMS.find((i) => i.id === "lb-02"),
+  LOOKBOOK_ITEMS.find((i) => i.id === "lb-03"),
+  LOOKBOOK_ITEMS.find((i) => i.id === "lb-15"),
+  LOOKBOOK_ITEMS.find((i) => i.id === "lb-01"),
+].filter((item): item is NonNullable<typeof item> => Boolean(item));
 const signaturePieces = [
   LOOKBOOK_ITEMS.find((i) => i.id === "lb-13"),
   LOOKBOOK_ITEMS.find((i) => i.id === "lb-02"),
@@ -81,52 +91,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Signature Work Showcase */}
-      <section className="border-y border-border bg-surface/60 py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <EditorialReveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <Badge variant="gold">From the Cutting Table</Badge>
-              <h2 className="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
-                Signature Commissions
-              </h2>
-            </div>
-            <Link href="/bespoke">
-              <Button variant="default" size="sm">
-                Order Custom Fit
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Button>
-            </Link>
-          </EditorialReveal>
+      {/* 3. 3D Cylindrical Curved Lookbook Carousel */}
+      <Gsap3DCylinder items={cylinderItems} />
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {signaturePieces.map((piece, idx) => (
-              <EditorialReveal key={piece.id} delay={idx * 0.06}>
-                <Link
-                  href="/lookbook"
-                  className="group block border border-border bg-surface-elevated transition-colors hover:border-charcoal"
-                >
-                  <div className="aspect-[3/4] overflow-hidden bg-surface">
-                    <img
-                      src={piece.image}
-                      alt={piece.title}
-                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
-                      {piece.category}
-                    </p>
-                    <h3 className="mt-1 font-serif text-lg font-medium leading-snug">
-                      {piece.title}
-                    </h3>
-                  </div>
-                </Link>
-              </EditorialReveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 4. Scroll-Driven Z-Axis Depth Gallery */}
+      <GsapZDepthGallery items={zDepthItems} />
+
+      {/* 5. Signature Work 3D Showcase */}
+      <Gsap3DShowcase pieces={signaturePieces} />
 
       {/* 4. Ready-to-Wear Capsule */}
       <section className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
