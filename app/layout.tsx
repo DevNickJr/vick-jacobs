@@ -40,6 +40,10 @@ export const metadata: Metadata = {
     default: "VICK JACOBS | Bespoke Menswear Atelier — Amassoma, Bayelsa",
     template: "%s | VICK JACOBS Bespoke Atelier",
   },
+  icons: {
+    icon: "/logo-no-bg.png",
+    apple: "/logo-no-bg.png",
+  },
   description:
     "Custom-tailored Nigerian Senator wear, executive full-canvas suits, and luxury ready-to-wear menswear handcrafted in Amassoma, Bayelsa State.",
   keywords: [

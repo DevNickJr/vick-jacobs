@@ -12,10 +12,12 @@ export function Footer() {
     <footer className="border-t border-border bg-charcoal text-background">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-5">
-          <p className="font-serif text-3xl font-medium tracking-[0.12em]">
-            VICK JACOBS
-          </p>
-          <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.28em] text-gold">
+          <img
+            src="/logo-no-bg.png"
+            alt="Vick Jacobs Bespoke Atelier"
+            className="h-16 w-auto object-contain"
+          />
+          <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.28em] text-gold">
             Bespoke Menswear Atelier · Amassoma
           </p>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-background/70">

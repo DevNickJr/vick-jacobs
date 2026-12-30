@@ -112,10 +112,14 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         {/* Admin Sidebar */}
         <aside className="space-y-6 lg:col-span-3">
           <div className="border border-border bg-charcoal p-6 text-background">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-gold">
+            <img
+              src="/logo-no-bg.png"
+              alt="Vick Jacobs Atelier"
+              className="h-12 w-auto object-contain"
+            />
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.24em] text-gold">
               Control Room
             </p>
-            <h2 className="mt-1 font-serif text-2xl">Vick Jacobs</h2>
             <div className="mt-4 space-y-2 border-t border-white/10 pt-4 font-mono text-[10px]">
               <p className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-background/70">
