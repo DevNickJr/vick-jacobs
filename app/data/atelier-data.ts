@@ -128,7 +128,12 @@ export const LOOKBOOK_ITEMS: LookbookItem[] = [
     origin: "Handcrafted in Amassoma",
     craftNotes:
       "Mandarin-collar short-sleeve overshirt with exposed brass zip closure, cut for relaxed street styling.",
-    image: "/vicks-clothier/web/Nick10.jpg",
+    image: "/latest/camo-with-cloth-rack.jpeg",
+    gallery: [
+      "/latest/camo-with-cloth-rack.jpeg",
+      "/latest/camo.jpeg",
+      "/vicks-clothier/web/Nick10.jpg",
+    ],
     aspect: "portrait",
   },
   {
@@ -323,6 +328,23 @@ export const LOOKBOOK_ITEMS: LookbookItem[] = [
     image: "/new-stuff/temp_image_244CE12E-E346-4B7C-A137-170101A774B9.WEBP",
     aspect: "portrait",
   },
+  {
+    id: "lb-21",
+    title: "Wine Pinstripe Gurkha Trousers",
+    subtitle: "Macro Tailoring & Hardware Study",
+    category: "Casual Luxury",
+    fabric: "Burgundy Chalk-Stripe Wool-Blend",
+    origin: "Handcrafted in Amassoma",
+    craftNotes:
+      "Extended Gurkha waistband with solid brass buckle adjuster, crimson button closure, deep front pleats, and crisp welt pocket.",
+    image: "/latest/trouser-purple2.jpeg",
+    gallery: [
+      "/latest/trouser-purple2.jpeg",
+      "/latest/trouser-purple.jpeg",
+    ],
+    aspect: "square",
+    featured: true,
+  },
 ];
 
 export interface AtelierReel {
@@ -453,10 +475,24 @@ export const RTW_PRODUCTS: Product[] = [
     fabric: "Heavyweight Pixel-Jacquard Cotton",
     description:
       "Modern Mandarin-collar short-sleeve overshirt with brass front zipper, cut for effortless street styling.",
-    image: "/vicks-clothier/web/Nick10.jpg",
+    image: "/latest/camo.jpeg",
     sizes: ["S", "M", "L", "XL", "XXL"],
     inStock: true,
     leadTime: "Dispatches in 24 hours from Amassoma",
+  },
+  {
+    id: "prod-wine-gurkha-trousers",
+    slug: "wine-pinstripe-gurkha-trousers",
+    name: "Wine Pinstripe Gurkha Trousers",
+    category: "Shirts & Trousers",
+    priceNgn: 40000,
+    fabric: "Burgundy Chalk-Stripe Wool-Blend",
+    description:
+      "High-waisted pleated Gurkha trousers featuring an extended waistband, brass buckle adjuster, and crisp welt pocket.",
+    image: "/latest/trouser-purple2.jpeg",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    inStock: true,
+    leadTime: "Dispatches in 48 hours from Amassoma",
   },
   {
     id: "prod-crimson-camp",

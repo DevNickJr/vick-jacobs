@@ -18,8 +18,8 @@ const cylinderItems = LOOKBOOK_ITEMS.slice(0, 8);
 const zDepthItems = [
   LOOKBOOK_ITEMS.find((i) => i.id === "lb-13"),
   LOOKBOOK_ITEMS.find((i) => i.id === "lb-02"),
+  LOOKBOOK_ITEMS.find((i) => i.id === "lb-21"),
   LOOKBOOK_ITEMS.find((i) => i.id === "lb-03"),
-  LOOKBOOK_ITEMS.find((i) => i.id === "lb-15"),
   LOOKBOOK_ITEMS.find((i) => i.id === "lb-01"),
 ].filter((item): item is NonNullable<typeof item> => Boolean(item));
 const signaturePieces = [

@@ -18,7 +18,11 @@ export async function GET(request: NextRequest) {
         ],
       });
 
-      if (count === 0 || hasStaleSeed) {
+      const hasWineTrouser = await ProductModel.exists({
+        slug: "wine-pinstripe-gurkha-trousers",
+      });
+
+      if (count === 0 || hasStaleSeed || !hasWineTrouser) {
         await ProductModel.deleteMany({
           slug: {
             $in: [

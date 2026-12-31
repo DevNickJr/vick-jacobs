@@ -18,7 +18,11 @@ export async function GET(request: NextRequest) {
         ],
       });
 
-      if (count === 0 || hasStaleSeed) {
+      const hasWineTrouser = await LookbookModel.exists({
+        title: "Wine Pinstripe Gurkha Trousers",
+      });
+
+      if (count === 0 || hasStaleSeed || !hasWineTrouser) {
         await LookbookModel.deleteMany({
           title: {
             $in: [
