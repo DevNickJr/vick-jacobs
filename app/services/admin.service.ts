@@ -81,6 +81,11 @@ export const adminService = {
     return data;
   },
 
+  async updateLookbookItem(id: string, updates: Record<string, unknown>) {
+    const { data } = await apiClient.patch(`/admin/lookbook/${id}`, updates);
+    return data;
+  },
+
   async deleteLookbookItem(id: string) {
     await apiClient.delete(`/admin/lookbook/${id}`);
   },

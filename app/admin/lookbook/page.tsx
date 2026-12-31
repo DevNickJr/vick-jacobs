@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, Plus, Trash2, Upload } from "lucide-react";
+import { CheckCircle2, Pencil, Plus, Save, Trash2, Upload, X } from "lucide-react";
 import { useLookbook } from "@/app/hooks/use-lookbook";
 import { adminService } from "@/app/services/admin.service";
 import { uploadAtelierMedia } from "@/app/lib/firebase";
@@ -11,11 +11,13 @@ import { Button } from "@/app/components/ui/button";
 import { Input } from "@/app/components/ui/input";
 import { Label } from "@/app/components/ui/label";
 import { Textarea } from "@/app/components/ui/textarea";
+import type { LookbookItem } from "@/app/types/atelier";
 
 export default function AdminLookbookPage() {
   const qc = useQueryClient();
   const { data: lookbookItems = [] } = useLookbook("All");
 
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
   const [subtitle, setSubtitle] = useState("");
   const [category, setCategory] = useState("Traditional / Native");
@@ -25,6 +27,30 @@ export default function AdminLookbookPage() {
   const [videoUrl, setVideoUrl] = useState("");
   const [uploadPct, setUploadPct] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  const resetForm = () => {
+    setEditingId(null);
+    setTitle("");
+    setSubtitle("");
+    setCategory("Traditional / Native");
+    setFabric("");
+    setNotes("");
+    setImage("");
+    setVideoUrl("");
+  };
+
+  const startEdit = (item: LookbookItem & { videoUrl?: string }) => {
+    setEditingId(item.id);
+    setTitle(item.title);
+    setSubtitle(item.subtitle || "");
+    setCategory(item.category);
+    setFabric(item.fabric);
+    setNotes(item.craftNotes);
+    setImage(item.image);
+    setVideoUrl(item.videoUrl || "");
+    setFeedback(null);
+  };
 
   const handleUpload = async (
     file: File,
@@ -46,11 +72,12 @@ export default function AdminLookbookPage() {
     }
   };
 
-  const handleCreate = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFeedback(null);
+    setSaving(true);
     try {
-      await adminService.createLookbookItem({
+      const payload = {
         title,
         subtitle: subtitle || "Vick Jacobs Atelier",
         category,
@@ -58,20 +85,25 @@ export default function AdminLookbookPage() {
         craftNotes: notes,
         image,
         videoUrl: videoUrl || undefined,
-      });
-      setTitle("");
-      setSubtitle("");
-      setFabric("");
-      setNotes("");
-      setImage("");
-      setVideoUrl("");
-      setFeedback("Lookbook plate published to MongoDB.");
+      };
+
+      if (editingId) {
+        await adminService.updateLookbookItem(editingId, payload);
+        setFeedback("Lookbook plate updated in MongoDB.");
+      } else {
+        await adminService.createLookbookItem(payload);
+        setFeedback("Lookbook plate published to MongoDB.");
+      }
+
+      resetForm();
       qc.invalidateQueries({ queryKey: ["lookbook"] });
       qc.invalidateQueries({ queryKey: ["admin-overview"] });
     } catch (err) {
       setFeedback(
         err instanceof Error ? err.message : "Failed to save lookbook plate."
       );
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -84,16 +116,30 @@ export default function AdminLookbookPage() {
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Upload high-resolution outfit plates and runway videos to Firebase
-          Storage and publish them to the Lookbook.
+          Storage, or edit existing Lookbook entries.
         </p>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12">
         <form
-          onSubmit={handleCreate}
+          onSubmit={handleSubmit}
           className="space-y-4 border border-border bg-surface-elevated p-6 lg:col-span-5"
         >
-          <h2 className="font-serif text-2xl">Add Lookbook Plate</h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-serif text-2xl">
+              {editingId ? "Edit Lookbook Plate" : "Add Lookbook Plate"}
+            </h2>
+            {editingId && (
+              <button
+                type="button"
+                onClick={resetForm}
+                className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+                Cancel
+              </button>
+            )}
+          </div>
           <div className="space-y-1.5">
             <Label>Title</Label>
             <Input
@@ -195,22 +241,33 @@ export default function AdminLookbookPage() {
               {feedback}
             </p>
           )}
-          <Button type="submit" className="w-full">
-            <Plus className="h-4 w-4" />
-            Publish Lookbook Plate
+          <Button type="submit" className="w-full" disabled={saving}>
+            {editingId ? (
+              <>
+                <Save className="h-4 w-4" />
+                {saving ? "Saving Changes..." : "Save Changes"}
+              </>
+            ) : (
+              <>
+                <Plus className="h-4 w-4" />
+                {saving ? "Publishing..." : "Publish Lookbook Plate"}
+              </>
+            )}
           </Button>
         </form>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+        <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7 content-start">
           {lookbookItems.map((item) => (
             <div
               key={item.id}
-              className="flex gap-4 border border-border bg-surface-elevated p-4"
+              className={`flex gap-4 border p-4 bg-surface-elevated ${
+                editingId === item.id ? "border-gold ring-1 ring-gold" : "border-border"
+              }`}
             >
               <img
                 src={item.image}
                 alt={item.title}
-                className="h-24 w-20 shrink-0 object-cover bg-surface"
+                className="h-24 w-20 shrink-0 object-cover object-top bg-surface"
               />
               <div className="flex flex-1 flex-col justify-between">
                 <div>
@@ -220,19 +277,33 @@ export default function AdminLookbookPage() {
                   <h3 className="font-serif text-lg leading-snug">
                     {item.title}
                   </h3>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground line-clamp-1">
+                    {item.fabric}
+                  </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={async () => {
-                    await adminService.deleteLookbookItem(item.id);
-                    qc.invalidateQueries({ queryKey: ["lookbook"] });
-                    qc.invalidateQueries({ queryKey: ["admin-overview"] });
-                  }}
-                  className="inline-flex w-fit items-center gap-1 text-xs text-muted-foreground hover:text-red-700 cursor-pointer"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                  Remove
-                </button>
+                <div className="flex items-center gap-4 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => startEdit(item)}
+                    className="inline-flex items-center gap-1 text-xs text-foreground hover:text-gold cursor-pointer"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await adminService.deleteLookbookItem(item.id);
+                      if (editingId === item.id) resetForm();
+                      qc.invalidateQueries({ queryKey: ["lookbook"] });
+                      qc.invalidateQueries({ queryKey: ["admin-overview"] });
+                    }}
+                    className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-red-700 cursor-pointer"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Remove
+                  </button>
+                </div>
               </div>
             </div>
           ))}
