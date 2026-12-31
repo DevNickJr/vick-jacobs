@@ -8,7 +8,7 @@ export const ATELIER_BANK_DETAILS = {
   bankName: "Sterling Bank",
   accountName: "VICK JACOB'S CLOTHIER",
   accountNumber: "0148506331",
-  atelierAddress: "No. 6, Okolobo-ama, Amassoma, Bayelsa State",
+  atelierAddress: "Alamieyeseigha waterside, Efeke-ama, Amassoma, Bayelsa State",
   hours: "Monday – Saturday · 9:00 AM – 6:30 PM WAT",
 };
 
